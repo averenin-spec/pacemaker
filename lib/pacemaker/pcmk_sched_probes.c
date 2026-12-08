@@ -902,6 +902,11 @@ pcmk__schedule_probes(pcmk_scheduler_t *scheduler)
             continue;
         }
 
+        if (pe__shutdown_requested(node)) {
+            // Don't schedule probes if node is being shut down
+            continue;
+        }
+
         // Probe each resource in the cluster on this node, as needed
         pcmk__probe_resource_list(scheduler->priv->resources, node);
     }
